@@ -31,7 +31,7 @@ h2{font-size:23px;margin:28px 0 14px}
 .cat:hover{border-color:var(--amber)}.cat small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid #e2e9f1;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.thumb{height:150px;background:linear-gradient(135deg,#dbe7f3,#f7e3bd);display:flex;align-items:center;justify-content:center;font-size:54px;position:relative}
+.thumb{height:170px;overflow:hidden;background:linear-gradient(135deg,#dbe7f3,#f7e3bd);display:flex;align-items:center;justify-content:center;font-size:54px;position:relative}
 .badge{position:absolute;top:10px;left:10px;background:var(--amber);color:#201600;font-size:11px;font-weight:800;padding:4px 8px;border-radius:20px}
 .badge.sample{background:#8a97a5;color:#fff}
 .card .body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
@@ -158,18 +158,33 @@ const LISTINGS=[
   rates:"Rate: <b>on request</b> (daily &amp; monthly)",operator:"With operator",
   supplier:"Arcade Vision Technical Services",phone:"971569729262",
   desc:"Trench excavation, backfilling and site work. Immediate mobilization in Dubai & Sharjah."},
- {title:"Sample listing — 20-Ton Excavator",cat:"Excavators",type:"rent",emirate:"Abu Dhabi",icon:"⛏️",
-  rates:"<b>AED 1,400</b>/day · <b>AED 22,000</b>/month",operator:"With operator",supplier:"Sample supplier",phone:"",sample:true,
-  desc:"Example of how your machine will look. Add yours above."},
- {title:"Sample listing — Mobile Crane 50T",cat:"Cranes",type:"rent",emirate:"Dubai",icon:"🏗️",
-  rates:"<b>AED 2,500</b>/day",operator:"With operator",supplier:"Sample supplier",phone:"",sample:true,
-  desc:"Example listing — replace it with your crane."},
- {title:"Sample listing — Wheel Loader",cat:"Wheel Loaders",type:"sale",emirate:"Sharjah",icon:"🚧",
-  rates:"Price: <b>AED 185,000</b>",operator:"—",supplier:"Sample supplier",phone:"",sample:true,
-  desc:"Example sale listing."},
- {title:"Sample listing — Generator 100 kVA",cat:"Generators",type:"rent",emirate:"Ajman",icon:"⚡",
-  rates:"<b>AED 350</b>/day · <b>AED 4,500</b>/month",operator:"Without operator",supplier:"Sample supplier",phone:"",sample:true,
-  desc:"Example listing."}
+,
+ {"title": "Motor Grader (Cat) 2016", "cat": "Other", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 1,500</b>/day · <b>AED 9,000</b>/week · <b>AED 24,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "14 metre blade, used.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/khcxp4sqxg41gjmbjw8j60.w640.webp"},
+ {"title": "Heli Forklift 10 Ton 2016", "cat": "Forklifts", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 1,200</b>/day · <b>AED 6,000</b>/week · <b>AED 16,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "10 tonne, used.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/nwqs0hn05t25sc5js67zj1.w640.webp"},
+ {"title": "JCB 3DX Backhoe Loader", "cat": "Backhoe Loaders", "type": "rent", "emirate": "Sharjah", "icon": "🚜", "rates": "<b>AED 800</b>/day · <b>AED 4,000</b>/week · <b>AED 12,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/npp6t967fdtgvb93tzq57v.w640.webp"},
+ {"title": "Skid Steer Bobcat S185", "cat": "Skid Steers", "type": "rent", "emirate": "UAE", "icon": "🚜", "rates": "<b>AED 500</b>/day · <b>AED 2,700</b>/week · <b>AED 10,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/28c68c1z043cz0grqm9qtg.w640.webp"},
+ {"title": "XCMG 80 Ton Mobile Crane 2021", "cat": "Cranes", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 2,500</b>/day · <b>AED 10,000</b>/week · <b>AED 30,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "80 tonne, used.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/3bz894pxtqd2rfvqtpbz2k.w640.webp"},
+ {"title": "100T Mobile Crane", "cat": "Cranes", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 2,500</b>/day · <b>AED 11,000</b>/week · <b>AED 35,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "Monthly rental.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/m0w92vnh3mq6tx8wrzqrf2.w640.webp"},
+ {"title": "60 Ton Mobile Crane 2016", "cat": "Cranes", "type": "rent", "emirate": "Ajman", "icon": "🚜", "rates": "<b>AED 2,250</b>/day · <b>AED 10,000</b>/week · <b>AED 26,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "60 tonne.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/10p3jkkb0j61mx4r8dbm4v.w640.webp"},
+ {"title": "Terex Demag AC120-1 120-Ton Crane 2018", "cat": "Cranes", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 7,000</b>/day · <b>AED 15,000</b>/week · <b>AED 47,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "All-terrain, TPI & RTA ready, direct owner.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/p3d30gr9hc890s67npkxtb.w640.webp"},
+ {"title": "Excavator 220 (2020)", "cat": "Excavators", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 1,750</b>/day · <b>AED 10,500</b>/week · <b>AED 16,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "Used.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/fdzndqfqgw4dz516b65bfb.w640.webp"},
+ {"title": "30 Ton Excavator 2014", "cat": "Excavators", "type": "rent", "emirate": "Sharjah", "icon": "🚜", "rates": "<b>AED 1,600</b>/day · <b>AED 7,000</b>/week · <b>AED 25,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "30 tonne, used.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/h3g2d98jd8fpk96kck2t0x.w640.webp"},
+ {"title": "Komatsu PC800 Excavator 2015", "cat": "Excavators", "type": "rent", "emirate": "UAE", "icon": "🚜", "rates": "<b>AED 3,500</b>/day · <b>AED 23,000</b>/week · <b>AED 90,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "80 tonne, used.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/6x56kds1dg580vxxtqpp3v.w640.webp"},
+ {"title": "Hyundai 20 Ton Excavator 2013", "cat": "Excavators", "type": "rent", "emirate": "Abu Dhabi", "icon": "🚜", "rates": "<b>AED 1,000</b>/day · <b>AED 5,000</b>/week · <b>AED 16,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "Mussafah, monthly rent.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/kfxm5ng24b6bb4d6tcbc8g.w640.webp"},
+ {"title": "Boom Loader 17M 2018", "cat": "Boom Loaders", "type": "rent", "emirate": "Ajman", "icon": "🚜", "rates": "<b>AED 1,000</b>/day · <b>AED 5,000</b>/week · <b>AED 16,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "17 metre.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/c89mgb3tn38fwbdwzh6qdx.w640.webp"},
+ {"title": "Boom Loader 540/17m 2022", "cat": "Boom Loaders", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 800</b>/day · <b>AED 5,000</b>/week · <b>AED 15,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/nr13j7mvz5qd31p9rz7hx6.w640.webp"},
+ {"title": "Boom Loader 17m 2013", "cat": "Boom Loaders", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 950</b>/day · <b>AED 5,400</b>/week · <b>AED 18,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "Used.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/9jtf56dv48xfh7q4cgsqg0.w640.webp"},
+ {"title": "JCB 535-140 Boom Loader 2007", "cat": "Boom Loaders", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 850</b>/day · <b>AED 5,000</b>/week · <b>AED 15,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "4 tonne.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/kjcnd7t1cbx8vpj40cjhtx.w640.webp"},
+ {"title": "Hiab 10T Truck 2020", "cat": "Trucks", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 1,750</b>/day · <b>AED 10,500</b>/week · <b>AED 18,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "10 tonne, monthly rental.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/bvkm7mfws34q873xf30f9r.w640.webp"},
+ {"title": "Six Wheel Dump Truck 2015", "cat": "Trucks", "type": "rent", "emirate": "Ajman", "icon": "🚜", "rates": "<b>AED 700</b>/day · <b>AED 4,000</b>/week · <b>AED 14,000</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "Delivers UAE-wide.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/njzpxpjjpvd99vp6xmwx6g.w640.webp"},
+ {"title": "Mercedes Actros 1843 Dump Truck 2000", "cat": "Trucks", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 220</b>/day · <b>AED 1,500</b>/week · <b>AED 5,500</b>/month", "operator": "Without operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "35 tonne, bare rental.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/4vm414p8bjj4x098d6hd81.w640.webp"},
+ {"title": "Canter 2025 Long Chassis 16ft", "cat": "Trucks", "type": "rent", "emirate": "Dubai", "icon": "🚜", "rates": "<b>AED 600</b>/day · <b>AED 3,500</b>/week · <b>AED 9,500</b>/month", "operator": "With operator", "supplier": "via EquipmentsFinder", "phone": "", "desc": "With driver, delivers UAE-wide.", "photo": "https://bvikuoipgpelccdjeups.supabase.co/storage/v1/object/public/listing-photos/p/25hpg9s1046614q476pqgn.w640.webp"},
+ {"title": "Komatsu PC400LC 2022 Excavator", "cat": "Excavators", "type": "sale", "emirate": "Abu Dhabi", "icon": "🚜", "rates": "Price: <b>AED 390,000</b>", "operator": "—", "supplier": "via EquipmentsFinder", "phone": "", "desc": "For sale in Al Ain.", "photo": ""},
+ {"title": "Boom Loader 2023", "cat": "Boom Loaders", "type": "sale", "emirate": "Sharjah", "icon": "🚜", "rates": "Price: <b>AED 360,000</b>", "operator": "—", "supplier": "via EquipmentsFinder", "phone": "", "desc": "Available for sale.", "photo": ""},
+ {"title": "Tadano 50 Ton Rough Terrain Crane", "cat": "Cranes", "type": "sale", "emirate": "Abu Dhabi", "icon": "🚜", "rates": "Price: <b>AED 230,000</b>", "operator": "—", "supplier": "via EquipmentsFinder", "phone": "", "desc": "Mobile crane for sale.", "photo": ""},
+ {"title": "Caterpillar 324D Excavator 2006", "cat": "Excavators", "type": "sale", "emirate": "UAE", "icon": "🚜", "rates": "Price: <b>AED 110,500</b>", "operator": "—", "supplier": "via EquipmentsFinder", "phone": "", "desc": "Available for sale.", "photo": ""},
+ {"title": "LiuGong 870H Wheel Loader", "cat": "Wheel Loaders", "type": "sale", "emirate": "UAE", "icon": "🚜", "rates": "Price: <b>AED 360,000</b>", "operator": "—", "supplier": "via EquipmentsFinder", "phone": "", "desc": "Available for sale.", "photo": ""},
+ {"title": "Cummins 250 kVA Diesel Generator", "cat": "Generators", "type": "sale", "emirate": "Sharjah", "icon": "🚜", "rates": "Price: <b>AED 85,000</b>", "operator": "—", "supplier": "via EquipmentsFinder", "phone": "", "desc": "Available for sale.", "photo": ""}
 ];
 const $=id=>document.getElementById(id);
 EMIRATES.forEach(e=>{["fEmirate","addEmirate"].forEach(id=>{const o=document.createElement("option");o.textContent=e;$(id).appendChild(o)})});
@@ -184,7 +199,7 @@ function render(){
    (!q||(l.title+" "+l.cat+" "+l.desc).toLowerCase().includes(q))&&
    (!t||l.type===t)&&(!e||l.emirate.includes(e))&&(!c||l.cat===c));
  $("grid").innerHTML=rows.length?rows.map(l=>`
-  <article class="card"><div class="thumb">${l.icon}
+  <article class="card"><div class="thumb">${l.photo?`<img src="${l.photo}" alt="${l.title}" style="width:100%;height:100%;object-fit:cover" loading="lazy">`:l.icon}
     <span class="badge ${l.sample?"sample":""}">${l.sample?"SAMPLE":(l.type==="rent"?"FOR RENT":"FOR SALE")}</span></div>
    <div class="body"><h3>${l.title}</h3>
     <div class="loc">📍 ${l.emirate} · ${l.cat} · ${l.operator}</div>
@@ -193,7 +208,7 @@ function render(){
     <div class="actions">${l.phone?`
       <a class="btn call" href="tel:+${l.phone}">📞 Call</a>
       <a class="btn wa" href="https://wa.me/${l.phone}?text=${encodeURIComponent("Hello, I am interested in your "+l.title+" listed on UAE Equipment Marketplace.")}">WhatsApp</a>`
-      :`<a class="btn wa" href="#add">List yours like this</a>`}
+      :`<a class="btn wa" href="https://wa.me/${OWNER_WA}?text=${encodeURIComponent("Hello, I am interested in: "+l.title+" ("+l.emirate+"). Please share the supplier contact.")}">Ask on WhatsApp</a>`}
     </div></div></article>`).join("")
   :`<div class="empty">No machines match yet. <a href="#need" style="color:var(--green);font-weight:700">Post what you need →</a></div>`;
 }
