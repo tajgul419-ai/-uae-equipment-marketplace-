@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAE Equipment Marketplace — Rent & Buy Construction Machinery in the UAE</title>
+<meta name="description" content="Rent or buy construction equipment across all UAE emirates: excavators, JCB backhoe loaders, cranes, wheel loaders, trucks and more. Contact suppliers directly by call or WhatsApp.">
+<style>
+:root{--navy:#0b2a4a;--navy2:#123a63;--amber:#f5a623;--bg:#f4f6f9;--card:#fff;--text:#1c2733;--muted:#5b6b7b;--green:#1faa55}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.nav{max-width:1150px;margin:auto;display:flex;align-items:center;gap:14px;padding:13px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px}.logo span{color:var(--amber)}
+.nav nav{display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+.nav .sp{flex:1}
+.btn{display:inline-block;background:var(--amber);color:#201600;font-weight:700;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;font-size:14px}
+.btn.wa{background:var(--green);color:#fff}.btn.call{background:var(--navy2);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff66}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:44px 16px 36px;text-align:center}
+.hero h1{font-size:clamp(24px,5vw,40px);line-height:1.15;max-width:820px;margin:auto}
+.hero p{color:#cfdeee;margin:14px auto 22px;max-width:680px}
+.search{max-width:900px;margin:auto;background:#fff;border-radius:14px;padding:12px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px}
+.search input,.search select{padding:11px;border:1px solid #d7e0ea;border-radius:9px;font-size:14px;width:100%}
+@media(max-width:760px){.search{grid-template-columns:1fr 1fr}.search .wide{grid-column:1/-1}}
+main{max-width:1150px;margin:auto;padding:26px 16px 50px}
+h2{font-size:23px;margin:28px 0 14px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat{background:var(--card);border:1px solid #e2e9f1;border-radius:12px;padding:16px 12px;text-align:center;cursor:pointer;font-weight:600;font-size:14px}
+.cat:hover{border-color:var(--amber)}.cat small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #e2e9f1;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:150px;background:linear-gradient(135deg,#dbe7f3,#f7e3bd);display:flex;align-items:center;justify-content:center;font-size:54px;position:relative}
+.badge{position:absolute;top:10px;left:10px;background:var(--amber);color:#201600;font-size:11px;font-weight:800;padding:4px 8px;border-radius:20px}
+.badge.sample{background:#8a97a5;color:#fff}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-size:16px}.loc{color:var(--muted);font-size:13px}
+.rates{font-size:13px;background:#f4f6f9;border-radius:9px;padding:8px 10px;line-height:1.55}
+.rates b{color:var(--navy)}
+.actions{display:flex;gap:8px;margin-top:auto}.actions .btn{flex:1;text-align:center;padding:10px 6px}
+.panel{background:#fff;border:1px solid #e2e9f1;border-radius:14px;padding:20px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){form .row{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d7e0ea;border-radius:9px;font-size:14px;font-family:inherit}
+.note{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.5}
+.services{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.svc{background:#fff;border:1px solid #e2e9f1;border-left:4px solid var(--amber);border-radius:10px;padding:14px;font-weight:600;font-size:14px}
+details{background:#fff;border:1px solid #e2e9f1;border-radius:10px;padding:14px 16px;margin-bottom:9px}
+summary{font-weight:700;cursor:pointer}details p{color:var(--muted);margin-top:8px;line-height:1.55;font-size:14px}
+footer{background:var(--navy);color:#cfdeee;padding:30px 16px;text-align:center;font-size:14px;line-height:1.9}
+footer b{color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">UAE <span>Equipment</span> Marketplace</div><div class="sp"></div>
+  <nav><a href="#machines">Machines</a><a href="#add">Add your machine</a><a href="#need">Post what you need</a><a href="#services">Services</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#add">+ Add machine</a>
+</div></header>
+
+<section class="hero">
+  <h1>Rent &amp; buy construction machinery anywhere in the UAE</h1>
+  <p>Excavators, JCB backhoe loaders, cranes, loaders, trucks and more — across Dubai, Abu Dhabi, Sharjah and all emirates. Contact the supplier directly by call or WhatsApp. No commission.</p>
+  <div class="search">
+    <input id="q" class="wide" type="search" placeholder="Search machine, e.g. JCB, excavator, crane…">
+    <select id="fType"><option value="">Rent &amp; Buy</option><option value="rent">For rent</option><option value="sale">For sale</option></select>
+    <select id="fEmirate"><option value="">All emirates</option></select>
+    <select id="fCat"><option value="">All categories</option></select>
+    <button class="btn" onclick="render()">Search</button>
+  </div>
+</section>
+
+<main>
+  <h2>Browse by category</h2>
+  <div class="cats" id="cats"></div>
+
+  <h2 id="machines">Machines</h2>
+  <div class="grid" id="grid"></div>
+
+  <h2 id="add">Add your machine</h2>
+  <div class="panel">
+    <p>Own a machine? List it here for free. Fill the form and send it — we review and publish your listing, usually the same day.</p>
+    <form id="addForm">
+      <div class="row">
+        <div><label>Machine title *</label><input name="title" required placeholder="e.g. JCB 3CX Backhoe Loader"></div>
+        <div><label>Category *</label><select name="category" id="addCat" required></select></div>
+      </div>
+      <div class="row">
+        <div><label>Rent or sale *</label><select name="type"><option value="rent">For rent</option><option value="sale">For sale</option></select></div>
+        <div><label>Emirate *</label><select name="emirate" id="addEmirate" required></select></div>
+      </div>
+      <div class="row">
+        <div><label>Rate / price (AED)</label><input name="rate" placeholder="e.g. 800/day, 12,000/month"></div>
+        <div><label>With operator?</label><select name="operator"><option>With operator</option><option>Without operator</option><option>Either</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>Your company / name *</label><input name="supplier" required></div>
+        <div><label>Your mobile / WhatsApp *</label><input name="phone" required placeholder="+971…"></div>
+      </div>
+      <label>Description</label><textarea name="desc" rows="3" placeholder="Year, condition, attachments, delivery…"></textarea>
+      <p style="margin-top:14px"><button class="btn wa" type="submit">Send listing via WhatsApp</button>
+      <button class="btn call" type="button" onclick="sendAdd('email')">Send by email</button></p>
+      <p class="note">Sending opens WhatsApp or your email with the details filled in — just press send. Nothing is charged.</p>
+    </form>
+  </div>
+
+  <h2 id="need">Post what you need</h2>
+  <div class="panel">
+    <p>Need a machine on site? Tell us what, where and when — suppliers will contact you.</p>
+    <form id="needForm">
+      <div class="row">
+        <div><label>Machine needed *</label><input name="machine" required placeholder="e.g. 20-ton excavator"></div>
+        <div><label>Emirate / site location *</label><input name="where" required placeholder="e.g. Sharjah, Al Sajaa"></div>
+      </div>
+      <div class="row">
+        <div><label>When / how long</label><input name="when" placeholder="e.g. from Monday, 2 weeks"></div>
+        <div><label>Your mobile / WhatsApp *</label><input name="phone" required placeholder="+971…"></div>
+      </div>
+      <label>Details</label><textarea name="desc" rows="2"></textarea>
+      <p style="margin-top:14px"><button class="btn wa" type="submit">Send requirement via WhatsApp</button></p>
+    </form>
+  </div>
+
+  <h2 id="services">Subcontract services — Arcade Vision Technical Services</h2>
+  <div class="services">
+    <div class="svc">Manhole construction</div><div class="svc">Trench excavation</div>
+    <div class="svc">Cable &amp; duct laying</div><div class="svc">Old cable removal</div>
+    <div class="svc">Backfilling &amp; compaction</div><div class="svc">Interlock paving</div>
+    <div class="svc">Kerbstone works</div><div class="svc">Reinstatement</div>
+  </div>
+  <p class="note">Own team and JCB 3CX available for subcontract civil works in Dubai &amp; Sharjah.
+  <a href="https://wa.me/971569729262?text=Hello%2C%20we%20have%20subcontract%20work%20to%20discuss." style="color:var(--green);font-weight:700">Chat on WhatsApp →</a></p>
+
+  <h2 id="faq">Questions</h2>
+  <details><summary>How much does it cost to rent a machine in the UAE?</summary><p>It depends on the machine, emirate and duration. A JCB backhoe loader with operator is commonly around AED 650–850 per day or AED 11,500–14,000 per month in Dubai/Sharjah. Always confirm whether the rate includes operator, fuel, transport and VAT.</p></details>
+  <details><summary>Is the operator included?</summary><p>Each listing says whether an operator is included. Many suppliers offer the machine with a certified operator; some rent the machine only.</p></details>
+  <details><summary>Can machines move between emirates?</summary><p>Yes, most suppliers deliver across the UAE on a low-bed trailer. Transport is usually charged separately based on distance.</p></details>
+  <details><summary>How do I list my machine?</summary><p>Use the “Add your machine” form above. Send the details by WhatsApp or email and we publish your listing for free.</p></details>
+  <details><summary>Is there a commission?</summary><p>No. Buyers and renters contact suppliers directly and agree terms between themselves. Confirm the machine, rate, operator, fuel, transport and VAT before paying anyone.</p></details>
+</main>
+
+<footer>
+  <b>UAE Equipment Marketplace</b><br>
+  WhatsApp / Call: <a href="tel:+971569729262">+971 56 972 9262</a> ·
+  Email: <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a><br>
+  Serving Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah &amp; Umm Al Quwain
+</footer>
+
+<script>
+const OWNER_WA="971569729262", OWNER_EMAIL="atajgul@gmail.com";
+const EMIRATES=["Dubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain"];
+const CATS=[["Excavators","⛏️"],["Backhoe Loaders","🚜"],["Cranes","🏗️"],["Wheel Loaders","🚧"],["Boom Loaders","🔭"],["Trucks","🚚"],["Forklifts","📦"],["Generators","⚡"],["Compactors","🛞"],["Skid Steers","🦺"],["Other","🔩"]];
+const LISTINGS=[
+ {title:"JCB Backhoe Loader 3CX with Operator",cat:"Backhoe Loaders",type:"rent",emirate:"Dubai / Sharjah",icon:"🚜",
+  rates:"Rate: <b>on request</b> (daily &amp; monthly)",operator:"With operator",
+  supplier:"Arcade Vision Technical Services",phone:"971569729262",
+  desc:"Trench excavation, backfilling and site work. Immediate mobilization in Dubai & Sharjah."},
+ {title:"Sample listing — 20-Ton Excavator",cat:"Excavators",type:"rent",emirate:"Abu Dhabi",icon:"⛏️",
+  rates:"<b>AED 1,400</b>/day · <b>AED 22,000</b>/month",operator:"With operator",supplier:"Sample supplier",phone:"",sample:true,
+  desc:"Example of how your machine will look. Add yours above."},
+ {title:"Sample listing — Mobile Crane 50T",cat:"Cranes",type:"rent",emirate:"Dubai",icon:"🏗️",
+  rates:"<b>AED 2,500</b>/day",operator:"With operator",supplier:"Sample supplier",phone:"",sample:true,
+  desc:"Example listing — replace it with your crane."},
+ {title:"Sample listing — Wheel Loader",cat:"Wheel Loaders",type:"sale",emirate:"Sharjah",icon:"🚧",
+  rates:"Price: <b>AED 185,000</b>",operator:"—",supplier:"Sample supplier",phone:"",sample:true,
+  desc:"Example sale listing."},
+ {title:"Sample listing — Generator 100 kVA",cat:"Generators",type:"rent",emirate:"Ajman",icon:"⚡",
+  rates:"<b>AED 350</b>/day · <b>AED 4,500</b>/month",operator:"Without operator",supplier:"Sample supplier",phone:"",sample:true,
+  desc:"Example listing."}
+];
+const $=id=>document.getElementById(id);
+EMIRATES.forEach(e=>{["fEmirate","addEmirate"].forEach(id=>{const o=document.createElement("option");o.textContent=e;$(id).appendChild(o)})});
+CATS.forEach(([c])=>{["fCat","addCat"].forEach(id=>{const o=document.createElement("option");o.textContent=c;$(id).appendChild(o)})});
+$("cats").innerHTML=CATS.map(([c,i])=>{
+ const n=LISTINGS.filter(l=>l.cat===c).length;
+ return `<div class="cat" onclick="pickCat('${c}')">${i} ${c}<small>${n} listing${n===1?"":"s"}</small></div>`}).join("");
+function pickCat(c){$("fCat").value=c;render();document.getElementById("machines").scrollIntoView({behavior:"smooth"})}
+function render(){
+ const q=$("q").value.toLowerCase(),t=$("fType").value,e=$("fEmirate").value,c=$("fCat").value;
+ const rows=LISTINGS.filter(l=>
+   (!q||(l.title+" "+l.cat+" "+l.desc).toLowerCase().includes(q))&&
+   (!t||l.type===t)&&(!e||l.emirate.includes(e))&&(!c||l.cat===c));
+ $("grid").innerHTML=rows.length?rows.map(l=>`
+  <article class="card"><div class="thumb">${l.icon}
+    <span class="badge ${l.sample?"sample":""}">${l.sample?"SAMPLE":(l.type==="rent"?"FOR RENT":"FOR SALE")}</span></div>
+   <div class="body"><h3>${l.title}</h3>
+    <div class="loc">📍 ${l.emirate} · ${l.cat} · ${l.operator}</div>
+    <div class="rates">${l.rates}</div><p style="font-size:13px;color:var(--muted)">${l.desc}</p>
+    <div class="loc">Supplier: ${l.supplier}</div>
+    <div class="actions">${l.phone?`
+      <a class="btn call" href="tel:+${l.phone}">📞 Call</a>
+      <a class="btn wa" href="https://wa.me/${l.phone}?text=${encodeURIComponent("Hello, I am interested in your "+l.title+" listed on UAE Equipment Marketplace.")}">WhatsApp</a>`
+      :`<a class="btn wa" href="#add">List yours like this</a>`}
+    </div></div></article>`).join("")
+  :`<div class="empty">No machines match yet. <a href="#need" style="color:var(--green);font-weight:700">Post what you need →</a></div>`;
+}
+["q","fType","fEmirate","fCat"].forEach(id=>$(id).addEventListener("input",render));
+render();
+function addText(){const f=new FormData($("addForm"));
+ return `New machine listing for UAE Equipment Marketplace:\nTitle: ${f.get("title")}\nCategory: ${f.get("category")}\nRent/Sale: ${f.get("type")}\nEmirate: ${f.get("emirate")}\nRate: ${f.get("rate")||"-"}\nOperator: ${f.get("operator")}\nCompany: ${f.get("supplier")}\nMobile: ${f.get("phone")}\nDescription: ${f.get("desc")||"-"}`}
+function sendAdd(how){if(!$("addForm").reportValidity())return;
+ if(how==="email")location.href=`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent("New machine listing")}&body=${encodeURIComponent(addText())}`;
+ else open(`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(addText())}`,"_blank")}
+$("addForm").addEventListener("submit",e=>{e.preventDefault();sendAdd("wa")});
+$("needForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+ const t=`Machine requirement — UAE Equipment Marketplace:\nMachine: ${f.get("machine")}\nLocation: ${f.get("where")}\nWhen/how long: ${f.get("when")||"-"}\nMy mobile: ${f.get("phone")}\nDetails: ${f.get("desc")||"-"}`;
+ open(`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(t)}`,"_blank")});
+</script>
+</body>
+</html>
