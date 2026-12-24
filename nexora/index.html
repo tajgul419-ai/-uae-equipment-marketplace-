@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA — International Online Store</title>
+<meta name="description" content="NEXORA online store. Practical home and car products with free shipping to Canada and Australia.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14213d;background:#fff}
+a{color:#0b5fff;text-decoration:none}header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e9f2;z-index:5}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:14px 16px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px}.logo span{color:#f59e0b}
+nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}nav a{color:#14213d}
+.sp{flex:1}select,button{font:inherit}select{padding:8px;border:1px solid #ccd3e0;border-radius:10px;background:#fff}
+.cartbtn{background:#14213d;color:#fff;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+.wrap{max-width:1100px;margin:auto;padding:20px 16px}
+.hero{background:linear-gradient(135deg,#0f1f4b,#123a7a);color:#fff;border-radius:22px;padding:34px 24px}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,6vw,48px)}.hero p{max-width:640px;line-height:1.6;color:#dbe7ff}
+.btn{display:inline-block;background:#f59e0b;color:#14213d;font-weight:800;padding:12px 20px;border-radius:999px;border:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.card{border:1px solid #e5e9f2;border-radius:18px;padding:18px;background:#fff;box-shadow:0 4px 18px rgba(20,33,61,.05)}
+.pic{height:150px;border-radius:14px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:72px}
+.card h3{margin:14px 0 8px;font-size:19px}.card p{color:#4a5872;line-height:1.55;font-size:15px}
+.price{font-size:24px;font-weight:900}.ship{color:#087f3f;font-weight:700;font-size:14px}
+.add{width:100%;background:#0b5fff;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:10px}
+section{padding:26px 0}h2{font-size:28px;margin:0 0 12px}.muted{color:#4a5872;line-height:1.7}
+.notice{background:#fff7e6;border:1px solid #ffd28a;border-radius:14px;padding:14px 16px;line-height:1.6}
+#cart{border:1px solid #e5e9f2;border-radius:18px;padding:18px;display:none}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eef1f7;align-items:center}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #ccd3e0;background:#fff;cursor:pointer}
+input,textarea{width:100%;padding:12px;border:1px solid #ccd3e0;border-radius:12px;margin:6px 0 12px;font:inherit}
+footer{background:#0f1f4b;color:#dbe7ff;margin-top:30px}footer .wrap{padding:28px 16px;line-height:1.8}footer a{color:#fff}
+.small{font-size:13px;color:#6b7790}
+</style></head><body>
+<header><div class="bar"><div class="logo">NEX<span>ORA</span></div>
+<nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About Us</a><a href="#contact">Contact Us</a><a href="#track">Track My Order</a></nav>
+<div class="sp"></div>
+<select id="cur" onchange="render()"><option value="USD">USD $</option><option value="CAD">CAD $</option><option value="AUD">AUD $</option></select>
+<button class="cartbtn" onclick="showCart()">Cart (<span id="count">0</span>)</button></div></header>
+
+<div class="wrap" id="home">
+<div class="hero"><h1>NEXORA International Online Store</h1>
+<p>Practical products for your home and car, delivered to Canada and Australia. Free shipping on every product. Estimated delivery 1–3 weeks.</p>
+<a class="btn" href="#shop">Shop now</a></div>
+
+<section id="shop"><h2>Shop</h2>
+<div class="notice"><b>How ordering works:</b> add products to your cart and send your order to us on WhatsApp or email. We will confirm your order and arrange payment with you directly. Online card payment is not active yet — please do not send card details by message or email.</div>
+<div class="grid" id="products"></div>
+<p class="small">Prices are in USD. CAD and AUD prices are approximate conversions for display only.</p></section>
+
+<section id="cart"><h2>Your cart</h2><div id="items"></div>
+<p class="price">Total: <span id="total"></span></p>
+<h3>Your details</h3>
+<input id="name" placeholder="Full name"><input id="email" placeholder="Email">
+<input id="country" placeholder="Country (Canada / Australia)"><textarea id="address" placeholder="Full delivery address"></textarea>
+<button class="btn" onclick="order('wa')">Send order on WhatsApp</button>
+<button class="btn" style="background:#e5e9f2" onclick="order('mail')">Send order by email</button>
+<p class="small">Sending this order does not take any payment. We will reply to confirm availability, total and payment.</p></section>
+
+<section id="about"><h2>About Us</h2><p class="muted">NEXORA is an international online store serving customers in Canada and Australia. We select practical everyday products for the home and car and ship them directly to your door with free shipping.</p></section>
+
+<section id="shipping"><h2>Shipping Policy</h2><p class="muted">Free shipping to Canada and Australia on all products. Estimated delivery time is 1–3 weeks after your order is confirmed and paid. Delivery times can vary by location and customs processing.</p></section>
+
+<section id="returns"><h2>Return &amp; Refund Policy</h2><p class="muted">If your item arrives damaged or faulty, contact us within 14 days of delivery with photos and we will arrange a replacement or refund. For change-of-mind returns, contact us first before sending anything back so we can confirm the return address and conditions.</p></section>
+
+<section id="track"><h2>Track My Order</h2><p class="muted">After your order is confirmed and shipped, we will email you the tracking information. To ask about your order, email <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a> or message us on WhatsApp at <a href="https://wa.me/971569729262">+971 56 972 9262</a> with your name and order details.</p></section>
+
+<section id="privacy"><h2>Privacy Policy</h2><p class="muted">We only use the name, email and delivery address you send us to process and deliver your order and to contact you about it. We do not sell your personal information.</p></section>
+
+<section id="terms"><h2>Terms &amp; Conditions</h2><p class="muted">An order sent through this website is a request to buy. Your order is confirmed only after we reply confirming availability, the final total and payment. Prices may change before confirmation. Product colours and packaging may vary slightly from photos.</p></section>
+
+<section id="contact"><h2>Contact Us</h2><p class="muted">Email: <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a><br>WhatsApp: <a href="https://wa.me/971569729262">+971 56 972 9262</a></p></section>
+</div>
+
+<footer><div class="wrap"><b>NEXORA</b> — International Online Store<br>
+<a href="#shipping">Shipping Policy</a> · <a href="#returns">Returns</a> · <a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms &amp; Conditions</a> · <a href="#track">Track My Order</a><br>
+<span class="small" style="color:#aebfe0">Free shipping to Canada &amp; Australia · Estimated delivery 1–3 weeks</span></div></footer>
+
+<script>
+const PRODUCTS=[
+{id:1,icon:"🧹",name:"Washable Reusable Pet Hair & Lint Roller — Green",price:14.99,desc:"Reusable roller for pet hair and lint on clothes, sofas and car seats. Rinse with water to clean — no refills or batteries needed. 1 piece."},
+{id:2,icon:"📱",name:"TOPK Gravity Car Phone Holder — Air Vent Mount",price:14.99,desc:"Gravity phone holder that mounts on your car air vent and grips your phone automatically when you place it in."},
+{id:3,icon:"🧂",name:"2-Tier Countertop Spice Rack — Black",price:24.99,desc:"Two-tier black rack to organise spice jars and bottles on your kitchen counter. Jars and bottles are not included."},
+{id:4,icon:"🚗",name:"Cordless Rechargeable Mini Car Vacuum",price:34.99,desc:"Compact rechargeable vacuum for cleaning your car interior without a power cord. Basic variant."},
+{id:5,icon:"🥡",name:"Stainless Steel Airtight Food Storage Containers — 2-Piece Set",price:19.99,desc:"Set of 2 stainless steel containers with airtight lids for storing food at home or on the go."}];
+const RATES={USD:1,CAD:1.44,AUD:1.54},SYM={USD:"US$",CAD:"CA$",AUD:"A$"};
+let cart=JSON.parse(localStorage.getItem("nexoraCart")||"{}");
+const cur=()=>document.getElementById("cur").value;
+const fmt=usd=>SYM[cur()]+(usd*RATES[cur()]).toFixed(2);
+function render(){
+ document.getElementById("products").innerHTML=PRODUCTS.map(p=>`
+ <div class="card"><div class="pic">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p>
+ <div class="price">${fmt(p.price)}</div><div class="ship">Free shipping · 1–3 weeks</div>
+ <button class="add" onclick="add(${p.id})">Add to cart</button></div>`).join("");
+ const n=Object.values(cart).reduce((a,b)=>a+b,0);
+ document.getElementById("count").textContent=n;
+ const rows=PRODUCTS.filter(p=>cart[p.id]);
+ document.getElementById("items").innerHTML=rows.length?rows.map(p=>`
+ <div class="row"><span>${p.name}</span><span class="qty">
+ <button onclick="chg(${p.id},-1)">−</button> ${cart[p.id]} <button onclick="chg(${p.id},1)">+</button></span>
+ <b>${fmt(p.price*cart[p.id])}</b></div>`).join(""):"<p class='muted'>Your cart is empty.</p>";
+ document.getElementById("total").textContent=fmt(rows.reduce((s,p)=>s+p.price*cart[p.id],0));
+ localStorage.setItem("nexoraCart",JSON.stringify(cart));
+}
+function add(id){cart[id]=(cart[id]||0)+1;render();showCart()}
+function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];render()}
+function showCart(){document.getElementById("cart").style.display="block";document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
+function order(how){
+ const rows=PRODUCTS.filter(p=>cart[p.id]);
+ if(!rows.length){alert("Your cart is empty.");return}
+ const name=document.getElementById("name").value,email=document.getElementById("email").value,
+ country=document.getElementById("country").value,address=document.getElementById("address").value;
+ if(!name||!country||!address){alert("Please fill your name, country and delivery address.");return}
+ const total=rows.reduce((s,p)=>s+p.price*cart[p.id],0);
+ const text="Hello NEXORA, I would like to order:\n"+
+  rows.map(p=>"- "+p.name+" x"+cart[p.id]+" — US$"+(p.price*cart[p.id]).toFixed(2)).join("\n")+
+  "\nTotal: US$"+total.toFixed(2)+" (free shipping)\nName: "+name+"\nEmail: "+email+
+  "\nCountry: "+country+"\nAddress: "+address;
+ if(how==="wa")window.open("https://wa.me/971569729262?text="+encodeURIComponent(text));
+ else location.href="mailto:atajgul@gmail.com?subject="+encodeURIComponent("NEXORA order")+"&body="+encodeURIComponent(text);
+}
+render();
+</script></body></html>
