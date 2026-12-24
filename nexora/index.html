@@ -50,7 +50,14 @@ footer{background:#0f1f4b;color:#dbe7ff;margin-top:30px}footer .wrap{padding:28p
 <p class="price">Total: <span id="total"></span></p>
 <h3>Your details</h3>
 <input id="name" placeholder="Full name"><input id="email" placeholder="Email">
-<input id="country" placeholder="Country (Canada / Australia)"><input id="city" placeholder="City (e.g. Toronto)"><textarea id="address" placeholder="Full delivery address"></textarea>
+<input id="phone" placeholder="Phone number">
+<input id="country" placeholder="Country (Canada / Australia)">
+<input id="province" placeholder="Province / State">
+<input id="city" placeholder="City (e.g. Toronto)">
+<input id="street" placeholder="Street address">
+<input id="apartment" placeholder="Apartment / Unit (optional)">
+<input id="village" placeholder="Village / Area (optional)">
+<input id="postal" placeholder="Postal / ZIP code">
 <button class="btn" onclick="order('wa')">Send order on WhatsApp</button>
 <button class="btn" style="background:#e5e9f2" onclick="order('mail')">Send order by email</button>
 <p class="small">Sending this order does not take any payment. We will reply to confirm availability, total and payment.</p></section>
@@ -106,14 +113,17 @@ function showCart(){document.getElementById("cart").style.display="block";docume
 function order(how){
  const rows=PRODUCTS.filter(p=>cart[p.id]);
  if(!rows.length){alert("Your cart is empty.");return}
- const name=document.getElementById("name").value,email=document.getElementById("email").value,
- country=document.getElementById("country").value,city=document.getElementById("city").value,address=document.getElementById("address").value;
- if(!name||!country||!city||!address){alert("Please fill your name, country, city and delivery address.");return}
+ const v=id=>document.getElementById(id).value.trim();
+ const name=v("name"),email=v("email"),phone=v("phone"),country=v("country"),province=v("province"),
+ city=v("city"),street=v("street"),apartment=v("apartment"),village=v("village"),postal=v("postal");
+ if(!name||!email||!phone||!country||!province||!city||!street||!postal){alert("Please fill name, email, phone, country, province/state, city, street address and postal/ZIP code.");return}
  const total=rows.reduce((s,p)=>s+p.price*cart[p.id],0);
  const text="Hello NEXORA, I would like to order:\n"+
   rows.map(p=>"- "+p.name+" x"+cart[p.id]+" — US$"+(p.price*cart[p.id]).toFixed(2)).join("\n")+
-  "\nTotal: US$"+total.toFixed(2)+" (free shipping)\nName: "+name+"\nEmail: "+email+
-  "\nCountry: "+country+"\nCity: "+city+"\nAddress: "+address;
+  "\nTotal: US$"+total.toFixed(2)+" (free shipping)\nName: "+name+"\nEmail: "+email+"\nPhone: "+phone+
+  "\nCountry: "+country+"\nProvince/State: "+province+"\nCity: "+city+"\nStreet address: "+street+
+  (apartment?"\nApartment/Unit: "+apartment:"")+(village?"\nVillage/Area: "+village:"")+
+  "\nPostal/ZIP code: "+postal;
  if(how==="wa")window.open("https://wa.me/971569729262?text="+encodeURIComponent(text));
  else location.href="mailto:atajgul@gmail.com?subject="+encodeURIComponent("NEXORA order")+"&body="+encodeURIComponent(text);
 }
