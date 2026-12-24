@@ -50,7 +50,7 @@ footer{background:#0f1f4b;color:#dbe7ff;margin-top:30px}footer .wrap{padding:28p
 <p class="price">Total: <span id="total"></span></p>
 <h3>Your details</h3>
 <input id="name" placeholder="Full name"><input id="email" placeholder="Email">
-<input id="country" placeholder="Country (Canada / Australia)"><textarea id="address" placeholder="Full delivery address"></textarea>
+<input id="country" placeholder="Country (Canada / Australia)"><input id="city" placeholder="City (e.g. Toronto)"><textarea id="address" placeholder="Full delivery address"></textarea>
 <button class="btn" onclick="order('wa')">Send order on WhatsApp</button>
 <button class="btn" style="background:#e5e9f2" onclick="order('mail')">Send order by email</button>
 <p class="small">Sending this order does not take any payment. We will reply to confirm availability, total and payment.</p></section>
@@ -107,13 +107,13 @@ function order(how){
  const rows=PRODUCTS.filter(p=>cart[p.id]);
  if(!rows.length){alert("Your cart is empty.");return}
  const name=document.getElementById("name").value,email=document.getElementById("email").value,
- country=document.getElementById("country").value,address=document.getElementById("address").value;
- if(!name||!country||!address){alert("Please fill your name, country and delivery address.");return}
+ country=document.getElementById("country").value,city=document.getElementById("city").value,address=document.getElementById("address").value;
+ if(!name||!country||!city||!address){alert("Please fill your name, country, city and delivery address.");return}
  const total=rows.reduce((s,p)=>s+p.price*cart[p.id],0);
  const text="Hello NEXORA, I would like to order:\n"+
   rows.map(p=>"- "+p.name+" x"+cart[p.id]+" — US$"+(p.price*cart[p.id]).toFixed(2)).join("\n")+
   "\nTotal: US$"+total.toFixed(2)+" (free shipping)\nName: "+name+"\nEmail: "+email+
-  "\nCountry: "+country+"\nAddress: "+address;
+  "\nCountry: "+country+"\nCity: "+city+"\nAddress: "+address;
  if(how==="wa")window.open("https://wa.me/971569729262?text="+encodeURIComponent(text));
  else location.href="mailto:atajgul@gmail.com?subject="+encodeURIComponent("NEXORA order")+"&body="+encodeURIComponent(text);
 }
