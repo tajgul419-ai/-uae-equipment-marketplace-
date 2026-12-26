@@ -17,7 +17,7 @@ nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}nav a{color:#14213d}
 .btn{display:inline-block;background:#f59e0b;color:#14213d;font-weight:800;padding:12px 20px;border-radius:999px;border:0;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
 .card{border:1px solid #e5e9f2;border-radius:18px;padding:18px;background:#fff;box-shadow:0 4px 18px rgba(20,33,61,.05)}
-.pic{height:150px;border-radius:14px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:72px}
+.pic{height:220px;border-radius:14px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:72px;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}.tag{display:inline-block;background:#fff7e6;color:#92400e;font-weight:700;font-size:12px;padding:4px 9px;border-radius:999px;margin:2px 4px 2px 0}.spec{font-size:13px;color:#6b7790;line-height:1.5}
 .card h3{margin:14px 0 8px;font-size:19px}.card p{color:#4a5872;line-height:1.55;font-size:15px}
 .price{font-size:24px;font-weight:900}.ship{color:#087f3f;font-weight:700;font-size:14px}
 .add{width:100%;background:#0b5fff;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:10px}
@@ -85,18 +85,24 @@ footer{background:#0f1f4b;color:#dbe7ff;margin-top:30px}footer .wrap{padding:28p
 
 <script>
 const PRODUCTS=[
-{id:1,icon:"🧹",name:"Washable Reusable Pet Hair & Lint Roller — Green",price:14.99,desc:"Reusable roller for pet hair and lint on clothes, sofas and car seats. Rinse with water to clean — no refills or batteries needed. 1 piece."},
-{id:2,icon:"📱",name:"TOPK Gravity Car Phone Holder — Air Vent Mount",price:14.99,desc:"Gravity phone holder that mounts on your car air vent and grips your phone automatically when you place it in."},
-{id:3,icon:"🧂",name:"2-Tier Countertop Spice Rack — Black",price:24.99,desc:"Two-tier black rack to organise spice jars and bottles on your kitchen counter. Jars and bottles are not included."},
-{id:4,icon:"🚗",name:"Cordless Rechargeable Mini Car Vacuum",price:34.99,desc:"Compact rechargeable vacuum for cleaning your car interior without a power cord. Basic variant."},
-{id:5,icon:"🥡",name:"Stainless Steel Airtight Food Storage Containers — 2-Piece Set",price:19.99,desc:"Set of 2 stainless steel containers with airtight lids for storing food at home or on the go."}];
+{id:1,tag:"Pet care",img:"https://gadgetsgaragelb.com/wp-content/uploads/2026/02/Untitled-design-2026-02-12T112217.264-768x768.png",icon:"🧹",name:"Washable Reusable Pet Hair & Lint Roller — Green",price:14.99,desc:"Reusable roller for pet hair and lint on clothes, sofas and car seats. Rinse with water to clean — no refills or batteries needed.",spec:"Includes: 1 green roller. Compact size for home, car or travel bag."},
+{id:2,tag:"Car",img:"https://alexnld.com/wp-content/uploads/2025/11/4bba784c-83de-4d5e-b39a-46be04ab15c0-0.jpg",icon:"📱",name:"TOPK Gravity Car Phone Holder — Air Vent Mount",price:14.99,desc:"Gravity phone holder that mounts on your car air vent and grips your phone automatically when you place it in.",spec:"Air-vent mount only. TOPK branded. Fits most phones approx. 4.7–6.7 inches."},
+{id:3,tag:"Kitchen",img:"https://images.thdstatic.com/productImages/9d5dd3d6-0097-4f91-a4c6-e7718cf95942/svn/wudkey-spice-racks-mr5p33-2-64_1000.jpg",icon:"🧂",name:"2-Tier Countertop Spice Rack — Black",price:24.99,desc:"Two-tier black rack to organise spice jars and bottles on your kitchen counter and free up cabinet space.",spec:"Includes: 1 black 2-tier rack. Jars and bottles are NOT included."},
+{id:4,tag:"Car",img:"https://ae-pic-a1.aliexpress-media.com/kf/Sba1f19e5ebf14e9396b217b80db6a39a1.jpg?width=1000&height=1000&hash=2000",icon:"🚗",name:"Cordless Rechargeable Mini Car Vacuum",price:34.99,desc:"Compact rechargeable vacuum for crumbs, dust and everyday mess in your car interior — no power cord while cleaning.",spec:"Basic variant, USB rechargeable. Colour and accessories as confirmed when we reply to your order."},
+{id:5,tag:"Kitchen",img:"https://ae01.alicdn.com/kf/Sb133b0799e4448518799540d6d77d17bY.jpg",icon:"🥡",name:"Stainless Steel Airtight Food Storage Containers — 2-Piece Set",price:19.99,desc:"Stainless steel containers with airtight lids for leftovers, meal prep and packed food.",spec:"Includes: 2 containers with lids. Photo is a styling image and may show extra containers."},
+{id:6,tag:"Canada winter",img:"https://s.alicdn.com/@sc04/kf/He6115388e7de44019b36ed058c513e332.jpg",icon:"🧤",name:"Rechargeable Hand Warmers — 2 Pack, Black",price:29.99,desc:"Pocket-size rechargeable hand warmers for cold commutes, outdoor work and winter walks. Three heat levels.",spec:"Includes: 2 black warmers and USB-C charging cable. No wall adapter. Use with care on the highest level; do not use while sleeping."},
+{id:7,tag:"Canada winter · Car",img:"https://ae-pic-a1.aliexpress-media.com/kf/S128ebb66a01a473da6e04883cb16c990w.jpg",icon:"❄️",name:"Extendable Snow Brush & Ice Scraper for Car",price:24.99,desc:"Extendable aluminum snow brush with ice scraper to clear your windshield and roof before driving on winter mornings.",spec:"Extendable extra-long design. Colour/length confirmed when we reply to your order."},
+{id:8,tag:"Australia summer · Pet",img:"https://ae-pic-a1.aliexpress-media.com/kf/S1acfb4e2657e4f67aeb69c81623814bag.jpg_800x800q75.jpg_.webp",icon:"🐶",name:"Pet Cooling Mat — Extra Large, Blue",price:24.99,desc:"Cool-touch mat for dogs and cats to rest on during hot Australian days. Foldable for home or travel.",spec:"Extra-large blue mat. Exact dimensions confirmed when we reply to your order."},
+{id:9,tag:"Australia summer",img:"https://image.chartbuy.com/p/molancano-molancano-portable-mini-bldc-100-speed-handheld-ai/S7799acf14782424a80f8ff3e25271123v.jpg.webp",icon:"🌀",name:"Portable Mini Handheld Fan — Rechargeable, White",price:27.99,desc:"Small rechargeable handheld fan with adjustable speed for hot days, travel, desk and outdoor events.",spec:"White, USB rechargeable fan. This is a fan, not an air conditioner."},
+{id:10,tag:"Home cleaning",img:"https://ae01.alicdn.com/kf/Sb9885ad4c1394d6099f8dee7959a8e04f.jpg",icon:"✨",name:"Cordless Electric Cleaning Brush — 6 Heads, Green",price:29.99,desc:"Electric spin brush with interchangeable heads to help clean kitchen and bathroom surfaces with less scrubbing.",spec:"Green, 6-head set, USB rechargeable. Do not submerge in water."},
+{id:11,tag:"Home",img:"https://ae04.alicdn.com/kf/Sc410fe922c2743ba8dd93f58e3a1f19fh.jpg",icon:"💡",name:"Motion Sensor LED Cabinet Light — 30cm, 2 Pack",price:27.99,desc:"Slim rechargeable lights that turn on when they sense motion — for kitchen cabinets, wardrobes, hallways and stairs.",spec:"Silvery, 30cm, pack of 2. USB-C rechargeable, magnetic mounting."}];
 const RATES={USD:1,CAD:1.44,AUD:1.54},SYM={USD:"US$",CAD:"CA$",AUD:"A$"},CNAME={USD:"USD $ (US Dollar)",CAD:"CAD $ (Canada Dollar)",AUD:"AUD $ (Australia Dollar)"};
 let cart=JSON.parse(localStorage.getItem("nexoraCart")||"{}");
 const cur=()=>document.getElementById("cur").value;
 const fmt=usd=>SYM[cur()]+(usd*RATES[cur()]).toFixed(2);
 function render(){
  document.getElementById("products").innerHTML=PRODUCTS.map(p=>`
- <div class="card"><div class="pic">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p>
+ <div class="card"><div class="pic"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.parentNode.textContent='${p.icon}'"></div><span class="tag">${p.tag}</span><h3>${p.name}</h3><p>${p.desc}</p><p class="spec">${p.spec}</p>
  <div class="price">${fmt(p.price)}</div><div class="ship">Free shipping · 1–3 weeks</div>
  <button class="add" onclick="add(${p.id})">Add to cart</button></div>`).join("");
  const n=Object.values(cart).reduce((a,b)=>a+b,0);
