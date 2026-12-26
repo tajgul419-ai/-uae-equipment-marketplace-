@@ -28,60 +28,62 @@ section{padding:26px 0}h2{font-size:28px;margin:0 0 12px}.muted{color:#4a5872;li
 .qty button{width:30px;height:30px;border-radius:50%;border:1px solid #ccd3e0;background:#fff;cursor:pointer}
 input,textarea{width:100%;padding:12px;border:1px solid #ccd3e0;border-radius:12px;margin:6px 0 12px;font:inherit}
 footer{background:#0f1f4b;color:#dbe7ff;margin-top:30px}footer .wrap{padding:28px 16px;line-height:1.8}footer a{color:#fff}
-.small{font-size:13px;color:#6b7790}
+.small{font-size:13px;color:#6b7790}.buy{width:100%;background:#9aa7bd;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;margin-top:10px;cursor:not-allowed}.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.trust span{background:#eef3ff;border:1px solid #d7e2f5;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}details{border:1px solid #e5e9f2;border-radius:12px;padding:12px 16px;margin:10px 0}summary{font-weight:800;cursor:pointer}
 </style></head><body>
 <header><div class="bar"><div class="logo">NEX<span>ORA</span></div>
-<nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About Us</a><a href="#contact">Contact Us</a><a href="#track">Track My Order</a></nav>
+<nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About NEXORA</a><a href="#faq">FAQ</a><a href="#track">Track My Order</a><a href="#contact">Contact Us</a></nav>
 <div class="sp"></div>
 <label class="small" for="cur">Currency:</label><select id="cur" onchange="render()"><option value="USD">USD $ (US Dollar)</option><option value="CAD">CAD $ (Canada Dollar)</option><option value="AUD">AUD $ (Australia Dollar)</option></select>
-<button class="cartbtn" onclick="showCart()">Cart (<span id="count">0</span>)</button></div></header>
+</div></header>
 
 <div class="wrap" id="home">
 <div class="hero"><h1>NEXORA International Online Store</h1>
-<p>Practical products for your home and car, delivered to Canada and Australia. Free shipping on every product. Estimated delivery 1–3 weeks.</p>
-<a class="btn" href="#shop">Shop now</a></div>
+<p>Practical products for your home, car and pets, delivered to Canada and Australia with free tracked shipping. Estimated delivery 7–15 business days after dispatch.</p>
+<a class="btn" href="#shop">Shop now</a><div class="trust"><span>Free tracked shipping — Canada &amp; Australia</span><span>14-day returns</span><span>Secure checkout coming soon via Stripe</span><span>HTTPS secure site</span></div></div>
 
 <section id="shop"><h2>Shop</h2>
-<div class="notice"><b>How ordering works:</b> add products to your cart and send your order to us on WhatsApp or email. We will confirm your order and arrange payment with you directly. Online card payment is not active yet — please do not send card details by message or email.</div>
+<div class="notice"><b>Secure checkout is being set up.</b> Online card payment through Stripe is not enabled yet, so Buy Now buttons are shown as placeholders and cannot take payment today. Please do not send card details by email or message. For product questions, contact <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a>. Once Stripe is approved, each Buy Now button will link to its own secure Stripe Checkout page.</div>
 <div class="grid" id="products"></div>
-<p class="small">Prices are in USD $ (US Dollar). CAD $ (Canada Dollar) and AUD $ (Australia Dollar) prices are approximate conversions for display only.</p></section>
+<p class="small">Base prices are in USD $ (US Dollar). CAD $ (Canada Dollar) and AUD $ (Australia Dollar) amounts are approximate conversions for display only — changing the display currency does not change the currency you will be charged in at checkout. The checkout currency will be shown clearly before you pay.</p></section>
 
-<section id="cart"><h2>Your cart</h2><div id="items"></div>
-<p class="price">Total: <span id="total"></span></p>
-<h3>Your details</h3>
-<input id="name" placeholder="Full name"><input id="email" placeholder="Email">
-<input id="phonecode" placeholder="Phone country code (e.g. +1 Canada / +61 Australia)"><input id="phone" placeholder="Phone number">
-<input id="country" placeholder="Country (Canada / Australia)">
-<input id="province" placeholder="Province / State">
-<input id="city" placeholder="City (e.g. Toronto)">
-<input id="street" placeholder="Street address">
-<input id="building" placeholder="Building number / name">
-<input id="house" placeholder="House / Unit number">
-<input id="apartment" placeholder="Apartment / Suite (optional)">
-<input id="village" placeholder="Village / Area (optional)">
-<input id="postal" placeholder="Postal / ZIP code">
-<button class="btn" onclick="order('wa')">Send order on WhatsApp</button>
-<button class="btn" style="background:#e5e9f2" onclick="order('mail')">Send order by email</button>
-<p class="small">Sending this order does not take any payment. We will reply to confirm availability, total and payment.</p></section>
 
-<section id="about"><h2>About Us</h2><p class="muted">NEXORA is an international online store serving customers in Canada and Australia. We select practical everyday products for the home and car and ship them directly to your door with free shipping.</p></section>
 
-<section id="shipping"><h2>Shipping Policy</h2><p class="muted">Free shipping to Canada and Australia on all products. Estimated delivery time is 1–3 weeks after your order is confirmed and paid. Delivery times can vary by location and customs processing.</p></section>
+<section id="about"><h2>About NEXORA</h2><p class="muted">NEXORA is an international online store for customers in Canada and Australia. We select practical everyday products for the home, car and pets — including winter products for Canada and summer products for Australia — and ship them directly to your door with free tracked shipping. Product descriptions state exactly what is included and what is not included.</p>
+<p class="muted"><b>Business status:</b> NEXORA is currently being set up as a registered company (planned: NEXORA GLOBAL LLC, New Mexico, USA, January 2027). It is not yet registered, and no registration number or US business address is claimed on this site. Verified company details will be published here once formation is complete.</p></section>
 
-<section id="returns"><h2>Return &amp; Refund Policy</h2><p class="muted">If your item arrives damaged or faulty, contact us within 14 days of delivery with photos and we will arrange a replacement or refund. For change-of-mind returns, contact us first before sending anything back so we can confirm the return address and conditions.</p></section>
+<section id="faq"><h2>FAQ</h2>
+<details><summary>Where do you ship?</summary><p class="muted">Canada and Australia, with free tracked shipping on every product.</p></details>
+<details><summary>How long does delivery take?</summary><p class="muted">Orders are processed in 2–5 business days. Estimated delivery after dispatch is 7–15 business days (about 1–3 weeks). Remote areas and customs can take longer.</p></details>
+<details><summary>How do I pay?</summary><p class="muted">Secure card checkout through Stripe is being set up and is not enabled yet. Buy Now buttons are placeholders until then. Never send card details by email or message.</p></details>
+<details><summary>Can I return an item?</summary><p class="muted">Yes — see our 14-day Return &amp; Refund Policy below. Contact us first before sending anything back.</p></details>
+<details><summary>Why are CAD/AUD prices approximate?</summary><p class="muted">Our base currency is USD. CAD and AUD amounts are display conversions only; the actual checkout currency will be shown before payment.</p></details></section>
 
-<section id="track"><h2>Track My Order</h2><p class="muted">After your order is confirmed and shipped, we will email you the tracking information. To ask about your order, email <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a> or message us on WhatsApp at <a href="https://wa.me/971569729262">+971 56 972 9262</a> with your name and order details.</p></section>
+<section id="shipping"><h2>Shipping Policy</h2><p class="muted"><b>Destinations:</b> Canada and Australia. <b>Cost:</b> free tracked shipping on all products; no shipping charge is added at checkout. <b>Processing time:</b> 2–5 business days after payment is confirmed. <b>Estimated delivery:</b> 7–15 business days after dispatch (about 1–3 weeks in total). These are estimates, not guarantees; weather, carrier delays, remote locations and customs processing can extend delivery.</p>
+<p class="muted"><b>Tracking:</b> when your order ships, we email you the tracking number and carrier link. <b>Delayed shipments:</b> if tracking has not updated for 7 days, or your order has not arrived 25 business days after dispatch, contact us and we will investigate with the carrier. <b>Lost shipments:</b> if the carrier confirms a parcel is lost, we will reship the item or refund you in full. <b>Customs/duties:</b> any import duties or taxes charged by your country are the customer's responsibility unless stated otherwise at checkout. Please make sure your delivery address is complete and correct; we cannot refund orders delivered to an incorrect address provided by the customer.</p></section>
 
-<section id="privacy"><h2>Privacy Policy</h2><p class="muted">We only use the name, email and delivery address you send us to process and deliver your order and to contact you about it. We do not sell your personal information.</p></section>
+<section id="returns"><h2>Return &amp; Refund Policy</h2><p class="muted"><b>14-day returns:</b> you may request a return within 14 days of delivery. Items must be unused, in original packaging and in resalable condition, unless faulty. Contact <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a> first for return instructions and the return address — do not send items back without contacting us.</p>
+<p class="muted"><b>Damaged, defective or incorrect items:</b> contact us within 14 days of delivery with photos of the item and packaging. We will offer a free replacement or a full refund, and we cover return shipping for our errors or faulty goods. <b>Change-of-mind returns:</b> the customer pays return shipping. <b>Refunds:</b> approved refunds are issued to the original payment method within 5–10 business days after we receive and inspect the returned item (or after a lost/faulty claim is approved). Original shipping was free, so there is no shipping charge to refund. Items returned used, damaged by misuse, or outside the 14-day window may be refused or partially refunded.</p></section>
 
-<section id="terms"><h2>Terms &amp; Conditions</h2><p class="muted">An order sent through this website is a request to buy. Your order is confirmed only after we reply confirming availability, the final total and payment. Prices may change before confirmation. Product colours and packaging may vary slightly from photos.</p></section>
+<section id="track"><h2>Track My Order</h2><p class="muted">Enter the tracking number from your shipping email:</p>
+<input id="tracknum" placeholder="Tracking number" style="max-width:420px">
+<button class="btn" onclick="trackOrder()">Track Order</button>
+<p class="muted" id="trackmsg"></p>
+<p class="muted">Live tracking lookup is not yet integrated on this website, so we cannot show carrier results here yet. Use the carrier link in your shipping email, or email <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a> with your name, order email and tracking number and we will check for you.</p></section>
 
-<section id="contact"><h2>Contact Us</h2><p class="muted">Email: <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a><br>WhatsApp: <a href="https://wa.me/971569729262">+971 56 972 9262</a></p></section>
+<section id="privacy"><h2>Privacy Policy</h2><p class="muted"><b>What we collect:</b> your name, email, phone number and delivery address when you contact us or place an order, plus order details. <b>How we use it:</b> to process and deliver orders, provide tracking and customer support, and meet legal/tax obligations. We do not sell your personal information.</p>
+<p class="muted"><b>Payments:</b> once enabled, card payments will be processed by Stripe on Stripe's secure checkout pages; we never see or store your full card number. <b>Cookies/third parties:</b> this site stores only your currency preference in your browser. Our hosting (GitHub Pages) and, once enabled, Stripe may process technical data such as IP address under their own privacy policies. <b>Your rights:</b> you may email us to access, correct or delete your personal information, subject to legal record-keeping requirements. <b>Security:</b> this site is served over HTTPS. Contact: <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a>.</p></section>
+
+<section id="terms"><h2>Terms &amp; Conditions</h2><p class="muted"><b>Store:</b> NEXORA sells the products listed on this website to customers in Canada and Australia. Company registration is in progress (see About NEXORA); verified legal details will be added when available. <b>Products &amp; pricing:</b> descriptions state what is included/not included; colours and packaging may vary slightly from photos. Base prices are in USD; CAD/AUD figures are approximate display conversions. Prices may change before an order is confirmed.</p>
+<p class="muted"><b>Orders &amp; payment:</b> an order is confirmed only after payment is successfully processed through the checkout provider (Stripe, once enabled) and you receive an order confirmation. We may cancel and refund orders we cannot fulfil. <b>Shipping:</b> see Shipping Policy (free tracked shipping; 2–5 business days processing; 7–15 business days estimated delivery). <b>Returns:</b> see Return &amp; Refund Policy (14 days). <b>Liability:</b> to the extent permitted by law, our liability is limited to the amount you paid for the product; nothing in these terms limits rights you have under Canadian or Australian consumer law. <b>Contact:</b> <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a>.</p></section>
+
+<section id="contact"><h2>Contact Us</h2><p class="muted">Customer support email: <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a><br>WhatsApp (support enquiries): <a href="https://wa.me/971569729262">+971 56 972 9262</a><br>We reply as soon as possible, usually within 1–2 business days.</p></section>
 </div>
 
 <footer><div class="wrap"><b>NEXORA</b> — International Online Store<br>
-<a href="#shipping">Shipping Policy</a> · <a href="#returns">Returns</a> · <a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms &amp; Conditions</a> · <a href="#track">Track My Order</a><br>
-<span class="small" style="color:#aebfe0">Free shipping to Canada &amp; Australia · Estimated delivery 1–3 weeks</span></div></footer>
+Business status: company formation in progress (planned NEXORA GLOBAL LLC, New Mexico, USA — not yet registered; verified details will be published once complete)<br>
+Customer support: <a href="mailto:atajgul@gmail.com">atajgul@gmail.com</a> · WhatsApp: <a href="https://wa.me/971569729262">+971 56 972 9262</a><br>
+<a href="#about">About</a> · <a href="#faq">FAQ</a> · <a href="#shipping">Shipping Policy</a> · <a href="#returns">Return &amp; Refund Policy</a> · <a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms &amp; Conditions</a> · <a href="#track">Track My Order</a> · <a href="#contact">Contact Us</a><br>
+<span class="small" style="color:#aebfe0">Free tracked shipping to Canada &amp; Australia · Estimated delivery 7–15 business days after dispatch · Secure checkout via Stripe coming soon — Visa, Mastercard, Apple Pay and Google Pay will be shown here only once actually enabled</span></div></footer>
 
 <script>
 const PRODUCTS=[
@@ -97,44 +99,15 @@ const PRODUCTS=[
 {id:10,tag:"Home cleaning",img:"https://ae01.alicdn.com/kf/Sb9885ad4c1394d6099f8dee7959a8e04f.jpg",icon:"✨",name:"Cordless Electric Cleaning Brush — 6 Heads, Green",price:29.99,desc:"Electric spin brush with interchangeable heads to help clean kitchen and bathroom surfaces with less scrubbing.",spec:"Green, 6-head set, USB rechargeable. Do not submerge in water."},
 {id:11,tag:"Home",img:"https://ae04.alicdn.com/kf/Sc410fe922c2743ba8dd93f58e3a1f19fh.jpg",icon:"💡",name:"Motion Sensor LED Cabinet Light — 30cm, 2 Pack",price:27.99,desc:"Slim rechargeable lights that turn on when they sense motion — for kitchen cabinets, wardrobes, hallways and stairs.",spec:"Silvery, 30cm, pack of 2. USB-C rechargeable, magnetic mounting."}];
 const RATES={USD:1,CAD:1.44,AUD:1.54},SYM={USD:"US$",CAD:"CA$",AUD:"A$"},CNAME={USD:"USD $ (US Dollar)",CAD:"CAD $ (Canada Dollar)",AUD:"AUD $ (Australia Dollar)"};
-let cart=JSON.parse(localStorage.getItem("nexoraCart")||"{}");
-const cur=()=>document.getElementById("cur").value;
-const fmt=usd=>SYM[cur()]+(usd*RATES[cur()]).toFixed(2);
 function render(){
  document.getElementById("products").innerHTML=PRODUCTS.map(p=>`
  <div class="card"><div class="pic"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.parentNode.textContent='${p.icon}'"></div><span class="tag">${p.tag}</span><h3>${p.name}</h3><p>${p.desc}</p><p class="spec">${p.spec}</p>
- <div class="price">${fmt(p.price)}</div><div class="ship">Free shipping · 1–3 weeks</div>
- <button class="add" onclick="add(${p.id})">Add to cart</button></div>`).join("");
- const n=Object.values(cart).reduce((a,b)=>a+b,0);
- document.getElementById("count").textContent=n;
- const rows=PRODUCTS.filter(p=>cart[p.id]);
- document.getElementById("items").innerHTML=rows.length?rows.map(p=>`
- <div class="row"><span>${p.name}</span><span class="qty">
- <button onclick="chg(${p.id},-1)">−</button> ${cart[p.id]} <button onclick="chg(${p.id},1)">+</button></span>
- <b>${fmt(p.price*cart[p.id])}</b></div>`).join(""):"<p class='muted'>Your cart is empty.</p>";
- document.getElementById("total").textContent=fmt(rows.reduce((s,p)=>s+p.price*cart[p.id],0));
- localStorage.setItem("nexoraCart",JSON.stringify(cart));
+ <div class="price">${fmt(p.price)}</div><div class="ship">Free tracked shipping · 7–15 business days</div>
+ <button class="buy" disabled title="Stripe Payment Link placeholder — not yet enabled">Buy Now — Secure Checkout (coming soon)</button></div>`).join("");
 }
-function add(id){cart[id]=(cart[id]||0)+1;render();showCart()}
-function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];render()}
-function showCart(){document.getElementById("cart").style.display="block";document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
-function order(how){
- const rows=PRODUCTS.filter(p=>cart[p.id]);
- if(!rows.length){alert("Your cart is empty.");return}
- const v=id=>document.getElementById(id).value.trim();
- const name=v("name"),email=v("email"),phonecode=v("phonecode"),phone=v("phone"),country=v("country"),province=v("province"),
- city=v("city"),street=v("street"),building=v("building"),house=v("house"),apartment=v("apartment"),village=v("village"),postal=v("postal");
- if(!name||!email||!phone||!country||!province||!city||!street||!building||!house||!postal){alert("Please fill name, email, phone, country, province/state, city, street address, building number, house/unit number and postal/ZIP code.");return}
- const total=rows.reduce((s,p)=>s+p.price*cart[p.id],0);
- const text="Hello NEXORA, I would like to order:\n"+
-  rows.map(p=>"- "+p.name+" x"+cart[p.id]+" — "+fmt(p.price*cart[p.id])).join("\n")+
-  "\nTotal: "+fmt(total)+" "+CNAME[cur()]+" (approx. US$"+total.toFixed(2)+", free shipping)\nCurrency: "+CNAME[cur()]+"\nName: "+name+"\nEmail: "+email+"\nPhone: "+(phonecode?phonecode+" ":"")+phone+
-  "\nCountry: "+country+"\nProvince/State: "+province+"\nCity: "+city+"\nStreet address: "+street+
-  "\nBuilding number/name: "+building+"\nHouse/Unit number: "+house+
-  (apartment?"\nApartment/Suite: "+apartment:"")+(village?"\nVillage/Area: "+village:"")+
-  "\nPostal/ZIP code: "+postal;
- if(how==="wa")window.open("https://wa.me/971569729262?text="+encodeURIComponent(text));
- else location.href="mailto:atajgul@gmail.com?subject="+encodeURIComponent("NEXORA order")+"&body="+encodeURIComponent(text);
+function trackOrder(){
+ const n=document.getElementById("tracknum").value.trim();
+ document.getElementById("trackmsg").textContent=n?("Tracking lookup is not yet integrated on this site. Please use the carrier link in your shipping email for tracking number "+n+", or email atajgul@gmail.com and we will check it for you."):"Please enter your tracking number.";
 }
 render();
 </script></body></html>
